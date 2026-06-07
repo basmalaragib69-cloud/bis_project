@@ -22,7 +22,7 @@ export default function RegisterChange2() {
       formData.append("payment_method", data.payment_method || "bank_transfer");
       if (data.id_document?.[0]) formData.append("id_document", data.id_document[0]);
 
-      await api.post("/exchange/profile-setup", formData, {
+      await api.post("/exchange", formData, {
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "multipart/form-data" },
       });
       router.push("/terms-change");

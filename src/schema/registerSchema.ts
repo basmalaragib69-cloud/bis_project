@@ -30,6 +30,12 @@ export const registerSchema = z
         message: "Please select a valid gender",
       }
     ),
+    role: z.string().refine(
+      (value) => ["learner", "teacher", "both"].includes(value),
+      {
+        message: "Please select a valid Role",
+      }
+    ),
 
     dateOfBirth: z
       .string()

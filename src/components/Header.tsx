@@ -2,10 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 export default function Header() {
   // دي الـ State اللي بتتحكم في فتح وقفل القائمة في الموبايل
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const router = useRouter();
+  
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/"); // إعادة التوجيه للصفحة الرئيسية
+  };
+  // const userStr = localStorage.getItem("user") : null;
+  // const user = userStr ? JSON.parse(userStr) : null;
+  
 
   return (
     <>
@@ -41,23 +52,34 @@ export default function Header() {
         <div className="flex items-center gap-4 lg:gap-6">
           
           <div className="flex items-center gap-4 lg:gap-5 border-r border-gray-300 pr-4 lg:pr-6">
-            <button className="relative text-gray-500 hover:text-[#602AEA] transition text-lg lg:text-xl">
+            <Link 
+              href="/dashboardUser/message" 
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <button className="relative text-gray-500 hover:text-[#602AEA] transition text-lg lg:text-xl">
               <i className="fa-regular fa-comment-dots"></i>
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#602AEA] flex items-center justify-center text-[9px] text-white font-bold border-2 border-[#F8F9FA]">3</span>
-            </button>
+              </button>
+            </Link>
 
-            <button className="relative text-gray-500 hover:text-[#602AEA] transition text-lg lg:text-xl">
-              <i className="fa-regular fa-bell"></i>
-              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#602AEA] flex items-center justify-center text-[9px] text-white font-bold border-2 border-[#F8F9FA]">6</span>
-            </button>
+            <Link 
+              href="/dashboardUser/notifications" 
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <button className="relative text-gray-500 hover:text-[#602AEA] transition text-lg lg:text-xl">
+                <i className="fa-regular fa-bell"></i>
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#602AEA] flex items-center justify-center text-[9px] text-white font-bold border-2 border-[#F8F9FA]">6</span>
+              </button>
+            </Link>
+            
+
           </div>
 
           <div className="flex items-center gap-3 cursor-pointer">
             <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#602AEA] flex items-center justify-center text-white font-bold border-2 border-white shadow-sm text-sm lg:text-base shrink-0">
-              SA
+              a
             </div>
             <div className="hidden md:block">
-              <h5 className="text-[#141033] text-sm font-bold">Shahd Ahmed</h5>
+              <h5 className="text-[#141033] text-sm font-bold">a</h5>
               <p className="text-gray-500 text-[11px] text-right">
                 <i className="fa-solid fa-chevron-down ml-1"></i>
               </p>
@@ -102,56 +124,62 @@ export default function Header() {
               <span className="text-sm font-medium">Dashboard</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/my-courses" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-solid fa-book-open w-5 text-center"></i>
               <span className="text-sm font-medium">My Courses</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/exploreCourses" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+              <i className="fa-solid fa-book-open w-5 text-center"></i>
+              <span className="text-sm font-medium">Explore Courses</span>
+            </Link>
+
+            <Link href="/dashboardUser/teach" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-solid fa-chalkboard-user w-5 text-center"></i>
               <span className="text-sm font-medium">Teach (My Courses)</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/exchange" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-solid fa-right-left w-5 text-center"></i>
               <span className="text-sm font-medium">Exchange</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/message" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <div className="flex items-center gap-4">
                 <i className="fa-regular fa-message w-5 text-center"></i>
                 <span className="text-sm font-medium">Messages</span>
               </div>
-              <span className="w-5 h-5 rounded-full bg-[#602AEA] flex items-center justify-center text-[10px] text-white font-bold">3</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/notifications" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <div className="flex items-center gap-4">
                 <i className="fa-regular fa-bell w-5 text-center"></i>
                 <span className="text-sm font-medium">Notifications</span>
               </div>
-              <span className="w-5 h-5 rounded-full bg-[#602AEA] flex items-center justify-center text-[10px] text-white font-bold">6</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/calendar" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-regular fa-calendar w-5 text-center"></i>
               <span className="text-sm font-medium">Calendar</span>
             </Link>
-
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
-              <i className="fa-solid fa-gift w-5 text-center"></i>
-              <span className="text-sm font-medium">Rewards</span>
-            </Link>
-
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            
+            <Link href="/dashboardUser/profile" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-regular fa-user w-5 text-center"></i>
               <span className="text-sm font-medium">Profile</span>
             </Link>
 
-            <Link href="#" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
+            <Link href="/dashboardUser/settings" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 px-4 py-3 text-white/70 hover:text-white hover:bg-white/5 rounded-xl transition">
               <i className="fa-solid fa-gear w-5 text-center"></i>
               <span className="text-sm font-medium">Settings</span>
             </Link>
+
+            <button 
+            onClick={handleLogout}
+            className="flex items-center gap-4 px-4 py-3 mt-4 text-red-400 hover:text-red-300 hover:bg-white/5 rounded-xl transition w-full"
+          >
+            <i className="fa-solid fa-right-from-bracket w-5 text-center"></i>
+            <span className="text-sm font-medium">Logout</span>
+          </button>
           </nav>
 
         </div>

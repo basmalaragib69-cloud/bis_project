@@ -26,7 +26,7 @@ export default function Navbar() {
           <Link href="/login" className="hover:text-purple-300 transition">
             Login
           </Link>
-          <Link href="/register" className="hover:text-purple-300 transition">
+          <Link href="/register-change" className="hover:text-purple-300 transition">
             Register
           </Link>
         </nav>
@@ -68,7 +68,7 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/register"
+            href="/register-change"
             className="block hover:text-purple-300 transition"
             onClick={() => setOpen(false)}
           >

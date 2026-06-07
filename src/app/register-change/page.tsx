@@ -20,13 +20,15 @@ export default function RegisterChange() {
   const onSubmit = async (data: RegisterSchemaTypeExchange) => {
     try {
      
-      const response = await api.post("/exchange/account-info", {
+      const response = await api.post("/register", {
         name: data.name,
         email: data.email,
         phone: data.phone,
+        date_of_birth: data.dateOfBirth,
         password: data.password,
         password_confirmation: data.confirmPassword, 
         gender: data.gender,
+        role: data.role
       });
 
   
@@ -66,6 +68,10 @@ export default function RegisterChange() {
 
           <input type="password" placeholder="Confirm Password" className="w-full h-[65px] rounded-xl bg-white/5 border border-white/20 px-14 text-white" {...register("confirmPassword")} />
           {errors.confirmPassword && <p className="text-red-400 text-sm -mt-4">{errors.confirmPassword.message}</p>}
+          {/* Date of Birth (تم إضافته) */}    
+          <input type="date" className="w-full h-[65px] rounded-xl bg-white/5 border border-white/20 px-14 text-white" {...register("dateOfBirth")} />
+          {errors.dateOfBirth?.message}
+             
 
           <select className="w-full h-[65px] rounded-xl bg-white/5 border border-white/20 px-14 text-white" {...register("gender")}>
             <option value="" className="text-black">Select Gender</option>
@@ -73,6 +79,10 @@ export default function RegisterChange() {
             <option value="female" className="text-black">Female</option>
           </select>
           {errors.gender && <p className="text-red-400 text-sm -mt-4">{errors.gender.message}</p>}
+          <select {...register("role")} className="w-full h-[65px] rounded-xl bg-white/5 border border-white/20 px-14 text-white">
+            <option value="both">both</option> 
+          </select>
+               
 
           <button type="submit" disabled={isSubmitting} className="mt-4 w-full h-[70px] rounded-xl bg-gradient-to-r from-[#9587B3] to-[#5476D2] text-white text-xl font-semibold hover:opacity-90 transition">
             {isSubmitting ? "Loading..." : "Next"}

@@ -1,8 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-
-
 const EventCard = ({ event, type }: { event: any, type: 'session' | 'event' }) => {
   const getStyle = () => {
     if (type === 'session') return 'bg-gradient-to-br from-[#602AEA] to-[#9D50FF] text-white shadow-lg shadow-[#602AEA]/20';

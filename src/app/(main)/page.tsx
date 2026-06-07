@@ -27,7 +27,7 @@ export default function HomePage() {
       </p>
 
       <div className="mt-6 flex flex-col sm:flex-row gap-4">
-        <Link href= "/choose-role"> <button className="px-6 py-3 rounded-xl bg-white/35 text-white font-medium shadow-md hover:bg-white/45 transition">
+        <Link href= "/register-change"> <button className="px-6 py-3 rounded-xl bg-white/35 text-white font-medium shadow-md hover:bg-white/45 transition">
           Get started
         </button>
         </Link>

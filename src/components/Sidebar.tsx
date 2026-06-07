@@ -111,11 +111,6 @@ export default function Sidebar() {
             <span className="text-sm font-medium">Calendar</span>
           </Link>
 
-          <Link href="/dashboardUser/rewards" className={getLinkClass("/dashboardUser/rewards")}>
-            <i className="fa-solid fa-gift w-5 text-center"></i>
-            <span className="text-sm font-medium">Rewards</span>
-          </Link>
-
           <Link href="/dashboardUser/profile" className={getLinkClass("/dashboardUser/profile")}>
             <i className="fa-regular fa-user w-5 text-center"></i>
             <span className="text-sm font-medium">Profile</span>
