@@ -29,6 +29,7 @@ export default function Register() {
         gender: data.gender,
         date_of_birth: data.dateOfBirth, 
         learning_goal: data.learning_goal,
+        role:"learner"
       });
 console.log("response", response.data)
       localStorage.setItem("token", response.data.token);

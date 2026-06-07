@@ -6,6 +6,10 @@ export default function DashboardUserPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  // if userRole == admin
+  // return admin dashboard
+  
+
   // دالة للحصول على التحية المناسبة حسب الوقت
   const getGreeting = () => {
     const hour = new Date().getHours();
